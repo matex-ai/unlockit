@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>აქსესუარები | ტელეფონის აქსესუარები</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @keyframes fadeOutModal {
+            0% { opacity:1; }
+            100% { opacity:0; }
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #181818;
+            margin: 0;
+            color: #fff;
+        }
+        header {
+            background: linear-gradient(90deg,#b721ff,#21d4fd);
+            color: #fff;
+            padding: 32px 0 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(33,212,253,0.18);
+        }
+        header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 1px;
+            margin: 0;
+            color: #181818 !important;
+            text-shadow: 0 2px 8px #21d4fd;
+            animation: textPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+            opacity: 0;
+        }
+        @keyframes textPop {
+            0% { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+            60% { opacity: 1; transform: scale(1.1) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        nav {
+            background: #232526;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        nav a {
+            display: inline-block;
+            padding: 15px 30px;
+            color: #ffd800;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+            background: #181818;
+        }
+        nav a.active, nav a:hover {
+            background: #ffd800;
+            color: #181818;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #232526;
+            padding: 40px 30px 30px 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(67,233,123,0.18);
+            text-align: center;
+        }
+        h2 {
+            color: #43e97b;
+            font-size: 1.7rem;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 8px #21d4fd;
+        }
+        .accessory-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            margin-bottom: 30px;
+        }
+        .accessory-item {
+            background: linear-gradient(120deg,#43e97b 0%,#38f9d7 100%);
+            border-radius: 14px;
+            padding: 28px 16px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(67,233,123,0.10);
+            transition: box-shadow 0.2s, transform 0.3s, background 0.3s;
+            color: #181818;
+            position: relative;
+            overflow: hidden;
+        }
+        .accessory-item:hover {
+            box-shadow: 0 8px 24px rgba(67,233,123,0.18);
+            transform: scale(1.07) rotate(-2deg);
+            background: linear-gradient(120deg,#38f9d7 0%,#43e97b 100%);
+        }
+        .accessory-item i {
+            font-size: 2.5rem;
+            color: #181818;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px #43e97b;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .accessory-item:hover i {
+            color: #43e97b;
+            transform: scale(1.2) rotate(8deg);
+        }
+        .accessory-item span {
+            display: block;
+            font-size: 1.1rem;
+            color: #181818;
+            text-shadow: 0 2px 8px #43e97b;
+        }
+        .main-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 28px;
+            background: #43e97b;
+            color: #181818;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 12px rgba(67,233,123,0.18);
+        }
+        .main-btn:hover {
+            background: #38f9d7;
+            color: #181818;
+            transform: scale(1.06);
+            box-shadow: 0 8px 24px rgba(67,233,123,0.18);
+        }
+        .info {
+            font-size: 1.15rem;
+            color: #43e97b;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 8px #21d4fd;
+        }
+        .contact-box {
+            background: #181818;
+            border-radius: 12px;
+            padding: 18px 12px;
+            margin-top: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+            text-align: center;
+            color: #43e97b;
+        }
+        .contact-box i {
+            color: #43e97b;
+            font-size: 1.3rem;
+            margin-right: 8px;
+            text-shadow: 0 2px 8px #181818;
+        }
+        .contact-box a {
+            color: #43e97b !important;
+            font-weight: bold;
+        }
+        .category-title {
+            color: #43e97b;
+            font-size: 1.18rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px #181818;
+        }
+        .accessory-desc {
+            color: #181818;
+            font-size: 0.98rem;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+        footer {
+            background: #181818;
+            color: #43e97b;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 40px;
+            border-radius: 0 0 18px 18px;
+            font-size: 1rem;
+            box-shadow: 0 2px 12px rgba(67,233,123,0.18);
+        }
+        /* WhatsApp & Scroll-to-top buttons */
+        @keyframes popBtn {
+            0% { opacity:0; transform:scale(0.7); }
+            80% { opacity:1; transform:scale(1.1); }
+            100% { opacity:1; transform:scale(1); }
+        }
+        a[title="WhatsApp"] {
+            background: #232526 !important;
+            color: #43e97b !important;
+        }
+        a[title="WhatsApp"]:hover {
+            transform: scale(1.12);
+            background: #181818 !important;
+            color: #38f9d7 !important;
+        }
+        #scrollTopBtn {
+            background: #232526 !important;
+            color: #43e97b !important;
+        }
+        #scrollTopBtn:hover {
+            background: #181818 !important;
+            color: #38f9d7 !important;
+            transform: scale(1.12);
+        }
+    </style>
+</head>
+<body>
+    <!-- Profile section top-left with label on the right -->
+    <div style="position:fixed;top:18px;left:18px;z-index:99999;display:flex;align-items:center;gap:14px;">
+        <div style="background:#232526;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.18);width:90px;height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <img src="fotoebi/უფროსი.jpg" alt="პროფილი" style="width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid #43e97b;" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'color:#43e97b;font-size:0.95rem;\'>ფოტო ვერ მოიძებნა</span>'">
+        </div>
+        <span style="color:#43e97b;font-size:1.08rem;font-weight:bold;text-shadow:0 2px 8px #232526;">დეველოპერი</span>
+    </div>
+    <header>
+        <h1>ტელეფონის აქსესუარები</h1>
+    </header>
+    <nav>
+        <a href="მთავარი.html">მთავარი</a>
+        <a href="განბლოკვა.html">განბლოკვა</a>
+        <a href="accessories.html" class="active">აქსესუარები</a>
+    </nav>
+    <div class="container">
+        <div id="accessory-photos" style="margin:38px 0 0 0;">
+            <h2 style="color:#43e97b;text-shadow:0 2px 8px #21d4fd;">აქსესუარების ფოტოები</h2>
+            <div id="photos-grid" style="display:flex;flex-wrap:wrap;gap:28px;justify-content:center;">
+                <div class="photo-card">
+                    <img src="fotoebi/download.jpeg" alt="Power Bank | პაუერ ბანკი" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">Power Bank | პაუერ ბანკი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 25₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 1" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/download (1).jpeg" alt="Adapter | ადაპტერი" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">Adapter | ადაპტერი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 30₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 2" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/download (2).jpeg" alt="აქსესუარი 3" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">უკაბელო დამტენი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 20₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 3" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/images.jpeg" alt="აქსესუარი 4" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">სწრაფი ადაპტერები 60 ვატიანი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 35₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 4" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/download copy.jpeg" alt="iphone12/აიფონ12" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">iphone12/აიფონ12</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 280₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 5" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/iPhone-11-Black-.jpg" alt="iphone11/აიფონ11" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">iphone11/აიფონ11</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 400₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 6" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/X_1200x1200.webp" alt="iphone X / აიფონ იქსი" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">iphone X / აიფონ იქსი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 380₾</div>
+                    <button class="order-btn" data-name="აქსესუარი 7" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/8_8_9_98-min_1200x1200.webp" alt="სმარტ საათი" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">სმარტ საათი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 50₾</div>
+                    <button class="order-btn" data-name="სმარტ საათი" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+                <div class="photo-card">
+                    <img src="fotoebi/Untitled-10_a3tm-kb.gif" alt="სმარტ საათი" style="width:150px;height:150px;border-radius:14px;box-shadow:0 4px 16px #43e97b;border:4px solid #38f9d7;object-fit:cover;transition:transform 0.3s;">
+                    <div style="margin-top:10px;color:#43e97b;font-weight:bold;">სმარტ საათი</div>
+                    <div style="margin-top:4px;color:#43e97b;font-weight:bold;">ფასი: 60₾</div>
+                    <button class="order-btn" data-name="სმარტ საათი" style="margin-top:8px;padding:8px 18px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:background 0.2s;">შეკვეთა</button>
+                </div>
+            </div>
+        </div>
+        <a href="მთავარი.html" class="main-btn"><i class="fa-solid fa-house"></i> მთავარი გვერდი</a>
+        <!-- Order Modal (outside photo grid) -->
+        <div id="orderModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(34,37,38,0.92);z-index:999999;align-items:center;justify-content:center;">
+            <div style="background:#232526;padding:38px 28px;border-radius:24px;box-shadow:0 8px 32px #43e97b;max-width:350px;width:96%;text-align:center;position:relative;">
+                <button id="closeOrderModal" style="position:absolute;top:10px;right:14px;background:none;border:none;color:#43e97b;font-size:1.5rem;cursor:pointer;">&times;</button>
+                <h3 style="color:#43e97b;margin-bottom:18px;text-shadow:0 2px 8px #181818;">შეკვეთის ფორმა</h3>
+                <div id="selectedProduct" style="margin-bottom:10px;color:#ffd800;font-weight:bold;font-size:1.08rem;display:none;"></div>
+        <!-- Accessories summary block -->
+        <div style="margin:32px 0 18px 0;padding:18px 0;background:#181818;border-radius:12px;box-shadow:0 2px 8px #43e97b;text-align:center;color:#43e97b;font-size:1.08rem;">
+            სულ აქსესუარი: <span id="totalAccessories">9</span> | საშუალო ფასი: <span id="avgPrice">141₾</span>
+        </div>
+        <!-- About us block -->
+        <div style="margin:38px 0 0 0;padding:18px 0;background:#232526;border-radius:12px;box-shadow:0 2px 8px #38f9d7;text-align:center;color:#38f9d7;font-size:1.08rem;">
+            <b>ჩვენს შესახებ:</b> Unlock.ge გთავაზობთ ტელეფონის აქსესუარების ფართო არჩევანს, სწრაფ და უსაფრთხო მიწოდებას, საუკეთესო ფასებს და პროფესიონალურ მომსახურებას.
+        </div>
+                <div id="paymentChoice">
+                    <div style="margin-bottom:18px;color:#ffd800;font-weight:bold;">აირჩიეთ გადახდის მეთოდი:</div>
+                    <button id="payCourierBtn" style="margin:6px 0 12px 0;padding:10px 22px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">კურიერთან გადახდა</button>
+                    <button id="payCardBtn" style="margin:6px 0 12px 12px;padding:10px 22px;background:#43e97b;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">ბარათით გადახდა</button>
+                </div>
+                <form id="cardForm" style="display:none;flex-direction:column;align-items:center;">
+                    <div style="margin-bottom:10px;color:#43e97b;font-weight:bold;">შეიყვანეთ ბარათის მონაცემები:</div>
+                    <input type="text" placeholder="ბარათის ნომერი" maxlength="16" style="width:90%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid #43e97b;">
+                    <input type="text" placeholder="ვადა (MM/YY)" maxlength="5" style="width:90%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid #43e97b;">
+                    <input type="text" placeholder="CVV" maxlength="3" style="width:90%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid #43e97b;">
+                    <button type="submit" style="margin-top:8px;padding:8px 18px;background:#ffd800;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">გაგზავნა</button>
+                </form>
+                <form id="courierForm" style="display:none;flex-direction:column;align-items:center;">
+                    <div style="margin-bottom:10px;color:#43e97b;font-weight:bold;">შეიყვანეთ თქვენი ელ.ფოსტა:</div>
+                    <input type="email" placeholder="ელ.ფოსტა" style="width:90%;padding:8px 10px;margin-bottom:10px;border-radius:8px;border:1px solid #43e97b;">
+                    <button type="submit" style="margin-top:8px;padding:8px 18px;background:#ffd800;color:#181818;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">გაგზავნა</button>
+                </form>
+            </div>
+        </div>
+        <a href="განბლოკვა.html" class="main-btn" style="margin-left:16px;"><i class="fa-solid fa-lock-open"></i> განბლოკვის სერვისები</a>
+        <div class="contact-box">
+            <i class="fa-solid fa-phone"></i> <b>დაგვიკავშირდით:</b> <a href="tel:+995599123456">+995 599 12 34 56</a><br>
+            <i class="fa-solid fa-envelope"></i> <b>ელ.ფოსტა:</b> <a href="mailto:info@unlock.ge">info@unlock.ge</a>
+        </div>
+    </div>
+    <!-- WhatsApp Contact Button -->
+    <!-- Charger selection modal -->
+    <div id="chargerModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(34,37,38,0.92);z-index:99999;align-items:center;justify-content:center;">
+        <div style="background:#232526;padding:56px 36px;border-radius:32px;box-shadow:0 12px 48px rgba(67,233,123,0.28);max-width:400px;width:98%;text-align:center;position:relative;">
+            <button id="closeChargerModal" style="position:absolute;top:12px;right:16px;background:none;border:none;color:#43e97b;font-size:1.5rem;cursor:pointer;">&times;</button>
+            <h3 style="color:#43e97b;margin-bottom:18px;text-shadow:0 2px 8px #181818;">დამტენი</h3>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD..." alt="დამტენი" style="width:220px;height:auto;border-radius:18px;box-shadow:0 8px 32px #43e97b;border:6px solid #38f9d7;">
+                <div style="margin-top:18px;color:#43e97b;font-size:1.08rem;text-shadow:0 2px 8px #181818;">USB-C სწრაფი დამტენი — მაღალი ხარისხი, უსაფრთხოება და სწრაფი დატენვა.</div>
+                <div id="futurePhotos" style="margin-top:22px;color:#38f9d7;font-size:1rem;">[აქ დაემატება სხვა ფოტოები]</div>
+            </div>
+        </div>
+    </div>
+    <a href="https://wa.me/995599123456" target="_blank" title="WhatsApp" style="position:fixed;bottom:32px;right:32px;z-index:9999;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(255,106,0,0.18);font-size:2rem;transition:transform 0.2s;animation: popBtn 1.2s 2s forwards;opacity:0;"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollTopBtn" style="position:fixed;bottom:110px;right:38px;z-index:9998;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border:none;border-radius:50%;width:48px;height:48px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(255,106,0,0.18);font-size:1.5rem;cursor:pointer;transition:background 0.2s,transform 0.2s;animation: popBtn 1.2s 2.2s forwards;opacity:0;"><i class="fa-solid fa-arrow-up"></i></button>
+    <footer>
+        &copy; 2025 ტელეფონის აქსესუარები | ყველა უფლება დაცულია
+    </footer>
+    <script>
+// Scroll-to-top button logic
+const scrollBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', function() {
+    if(window.scrollY > 300) {
+        scrollBtn.style.display = 'flex';
+        scrollBtn.style.opacity = '1';
+    } else {
+        scrollBtn.style.display = 'none';
+        scrollBtn.style.opacity = '0';
+    }
+});
+scrollBtn.onclick = function() {
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Order modal logic
+const orderModal = document.getElementById('orderModal');
+const closeOrderModal = document.getElementById('closeOrderModal');
+const payCourierBtn = document.getElementById('payCourierBtn');
+const payCardBtn = document.getElementById('payCardBtn');
+const paymentChoice = document.getElementById('paymentChoice');
+const cardForm = document.getElementById('cardForm');
+const courierForm = document.getElementById('courierForm');
+const selectedProduct = document.getElementById('selectedProduct');
+
+document.querySelectorAll('.order-btn').forEach(function(btn){
+    btn.onclick = function(){
+        orderModal.style.display = 'flex';
+        paymentChoice.style.display = 'block';
+        cardForm.style.display = 'none';
+        courierForm.style.display = 'none';
+        selectedProduct.style.display = 'block';
+        selectedProduct.textContent = 'არჩეული პროდუქტი: ' + (btn.dataset.name || btn.parentNode.querySelector('img').alt);
+    };
+});
+closeOrderModal.onclick = function(){
+    orderModal.style.animation = 'fadeOutModal 0.4s';
+    setTimeout(function(){
+        orderModal.style.display = 'none';
+        orderModal.style.animation = '';
+        selectedProduct.style.display = 'none';
+    }, 350);
+};
+window.addEventListener('click', function(e){
+    if(e.target === orderModal) {
+        orderModal.style.animation = 'fadeOutModal 0.4s';
+        setTimeout(function(){
+            orderModal.style.display = 'none';
+            orderModal.style.animation = '';
+            selectedProduct.style.display = 'none';
+        }, 350);
+    }
+});
+payCardBtn.onclick = function(){
+    paymentChoice.style.display = 'none';
+    cardForm.style.display = 'flex';
+    courierForm.style.display = 'none';
+};
+payCourierBtn.onclick = function(){
+    paymentChoice.style.display = 'none';
+    cardForm.style.display = 'none';
+    courierForm.style.display = 'flex';
+};
+
+// Accessories summary calculation
+const prices = [25,30,20,35,280,400,380,50,60];
+document.getElementById('totalAccessories').textContent = prices.length;
+document.getElementById('avgPrice').textContent = Math.round(prices.reduce((a,b)=>a+b,0)/prices.length) + '₾';
+
+
+// Charger modal logic
+const chargerItem = document.getElementById('chargerItem');
+const chooseChargerBtn = document.getElementById('chooseChargerBtn');
+const chargerModal = document.getElementById('chargerModal');
+const closeChargerModal = document.getElementById('closeChargerModal');
+const selectedCharger = document.getElementById('selectedCharger');
+
+function openChargerModal() {
+    chargerModal.style.display = 'flex';
+    selectedCharger.textContent = '';
+}
+chooseChargerBtn && (chooseChargerBtn.onclick = openChargerModal);
+chargerItem && (chargerItem.onclick = function(e) {
+    if(e.target === chooseChargerBtn) return;
+    openChargerModal();
+});
+closeChargerModal && (closeChargerModal.onclick = function() {
+    chargerModal.style.display = 'none';
+});
+window.addEventListener('click', function(e) {
+    if(e.target === chargerModal) chargerModal.style.display = 'none';
+});
+document.querySelectorAll('.charger-option').forEach(function(opt){
+    opt.onclick = function(){
+        selectedCharger.textContent = 'არჩეულია: ' + opt.dataset.name;
+    };
+});
+    </script>
+</body>
+</html>

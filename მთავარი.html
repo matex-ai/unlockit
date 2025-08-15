@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ტელეფონის განბლოკვა | მთავარი</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #181818 0%, #232526 100%);
+            margin: 0;
+            color: #f2f2f2;
+        }
+        header {
+            background: linear-gradient(90deg, #232526, #181818);
+            color: #fff;
+            padding: 32px 0 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+        header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 1px;
+            margin: 0;
+            animation: textPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+            opacity: 0;
+        }
+        @keyframes textPop {
+            0% { opacity: 0; transform: scale(0.7) rotate(-8deg); }
+            60% { opacity: 1; transform: scale(1.1) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        nav {
+            background: #232526;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+            display: flex;
+            justify-content: center;
+            gap: 38px;
+        }
+        nav a {
+            display: inline-block;
+            padding: 15px 30px;
+            color: #f2f2f2;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+            background: #181818;
+        }
+        nav a.active, nav a:hover {
+            background: #333;
+            color: #43e97b;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #232526;
+            padding: 40px 30px 30px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+            text-align: center;
+        }
+        h2 {
+            color: #43e97b;
+            font-size: 1.7rem;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 1s 0.2s forwards;
+            opacity: 0;
+            text-shadow: 0 2px 8px #181818;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg,#43e97b,#232526,#181818);
+            border-radius: 2px;
+            margin: 12px auto 0 auto;
+            opacity: 0.7;
+        }
+        .main-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 32px 0 24px 0;
+        }
+        .main-icon {
+            background: #181818;
+            border-radius: 12px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            transition: box-shadow 0.2s, transform 0.3s, background 0.3s;
+            text-align: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 0.7s forwards;
+        }
+        .main-icon:nth-child(1) { animation-delay: 0.3s; }
+        .main-icon:nth-child(2) { animation-delay: 0.5s; }
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .main-icon:hover {
+            box-shadow: 0 8px 24px rgba(67,233,123,0.18);
+            transform: scale(1.07) rotate(-2deg);
+            background: #232526;
+        }
+        .main-icon i {
+            font-size: 3rem;
+            color: #43e97b;
+            margin-bottom: 12px;
+            transition: color 0.3s, transform 0.3s;
+            text-shadow: 0 2px 8px #232526;
+        }
+        .main-icon:hover i {
+            color: #38f9d7;
+            transform: scale(1.2) rotate(8deg);
+        }
+        .main-icon span {
+            display: block;
+            font-size: 1.2rem;
+            color: #43e97b;
+            margin-top: 8px;
+            transition: color 0.3s;
+            text-shadow: 0 2px 8px #232526;
+        }
+        .main-icon:hover span {
+            color: #38f9d7;
+        }
+        .main-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 28px;
+            background: #181818;
+            color: #43e97b;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 0.7s forwards;
+        }
+        .main-btn:nth-of-type(1) { animation-delay: 0.7s; }
+        .main-btn:nth-of-type(2) { animation-delay: 0.9s; }
+        .main-btn:hover {
+            background: #232526;
+            color: #38f9d7;
+            transform: scale(1.06);
+            box-shadow: 0 8px 24px rgba(67,233,123,0.18);
+        }
+        footer {
+            background: #181818;
+            color: #43e97b;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 40px;
+            border-radius: 0 0 12px 12px;
+            font-size: 1rem;
+        }
+    </style>
+    <style>
+    @keyframes popBtn {
+        0% { opacity:0; transform:scale(0.7); }
+        80% { opacity:1; transform:scale(1.1); }
+        100% { opacity:1; transform:scale(1); }
+    }
+    a[title="WhatsApp"]:hover {
+        transform: scale(1.12);
+        background: linear-gradient(120deg,#21d4fd,#b721ff,#ff6a00,#ffd800);
+        color: #ffd800;
+    }
+    #scrollTopBtn:hover {
+        background: linear-gradient(120deg,#21d4fd,#b721ff,#ff6a00,#ffd800);
+        color: #ffd800;
+        transform: scale(1.12);
+    }
+    .fa-check {
+        color: #ffd800 !important;
+        text-shadow: 0 2px 8px #ff6a00;
+    }
+    .contact-section h3, .trust-section h3 {
+        color: #ffd800 !important;
+        text-shadow: 0 2px 8px #b721ff;
+    }
+    .contact-section i, .trust-section i {
+        color: #21d4fd !important;
+        text-shadow: 0 2px 8px #b721ff;
+    }
+    .contact-section a, .trust-section ul {
+        color: #fff !important;
+    }
+    .trust-section {
+        background: linear-gradient(120deg, #ff6a00 0%, #ffd800 50%, #21d4fd 100%);
+        box-shadow: 0 2px 12px rgba(255,106,0,0.18);
+        border-radius: 14px;
+    }
+    .contact-section {
+        background: linear-gradient(120deg, #21d4fd 0%, #b721ff 100%);
+        box-shadow: 0 2px 12px rgba(33,212,253,0.18);
+        border-radius: 14px;
+        padding: 18px 0;
+    }
+    </style>
+</head>
+<body>
+    <!-- Profile section top-left with label on the right -->
+    <div style="position:fixed;top:18px;left:18px;z-index:99999;display:flex;align-items:center;gap:14px;">
+        <div style="background:#232526;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.18);width:90px;height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <img src="fotoebi/უფროსი.jpg" alt="პროფილი" style="width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid #43e97b;" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'color:#43e97b;font-size:0.95rem;\'>ფოტო ვერ მოიძებნა</span>'">
+        </div>
+        <span style="color:#43e97b;font-size:1.08rem;font-weight:bold;text-shadow:0 2px 8px #232526;">დეველოპერი</span>
+        <a href="https://vercel.com/" target="_blank" class="main-btn" style="margin-top:22px;background:#43e97b;color:#181818;"><i class="fa-brands fa-vercel"></i> Vercel-ზე ნახვა</a>
+    </div>
+    <header>
+        <h1>ტელეფონის განბლოკვა</h1>
+    </header>
+    <nav>
+        <a href="მთავარი.html" class="active">მთავარი</a>
+        <a href="განბლოკვა.html">განბლოკვა</a>
+        <a href="აქსესუარები.html">აქსესუარები</a>
+        <a href="ჩვენს შესახებ.html">ჩვენს შესახებ</a>
+    </nav>
+    <div class="container">
+        <h2>მოგესალმებით!</h2>
+        <div class="main-icons">
+            <a href="განბლოკვა.html" class="main-icon">
+                <i class="fa-solid fa-lock-open"></i>
+                <span>ტელეფონის განბლოკვა</span>
+            </a>
+            <a href="აქსესუარები.html" class="main-icon" id="accessoriesLink">
+                <i class="fa-solid fa-gift"></i>
+                <span>აქსესუარები</span>
+            </a>
+        </div>
+        <a href="განბლოკვა.html" class="main-btn"><i class="fa-solid fa-lock-open"></i> განბლოკვის სერვისები</a>
+        <a href="აქსესუარები.html" class="main-btn" style="margin-left:16px;"><i class="fa-solid fa-gift"></i> აქსესუარების ნახვა</a>
+        <p class="info" style="margin-top:28px; color:#2d3e50; font-size:1.15rem; animation: fadeUp 1s 1.1s forwards; opacity:0;">ჩვენ გთავაზობთ ტელეფონის განბლოკვის სერვისებს და აქსესუარების ფართო არჩევანს!</p>
+        <div class="contact-section" style="margin-top:36px; animation: fadeUp 1s 1.3s forwards; opacity:0;">
+            <h3 style="color:#234; font-size:1.25rem; margin-bottom:12px;">დაგვიკავშირდით</h3>
+            <div style="font-size:1.08rem; margin-bottom:8px;">
+                <i class="fa-solid fa-phone" style="color:#2d3e50; margin-right:6px;"></i>
+                <a href="tel:+558193238" style="color:#234; text-decoration:none; font-weight:bold;">+558193238</a>
+            </div>
+            <div style="font-size:1.08rem; margin-bottom:8px;">
+                <i class="fa-solid fa-envelope" style="color:#2d3e50; margin-right:6px;"></i>
+                <a href="mailto:info@unlock.ge" style="color:#234; text-decoration:none; font-weight:bold;">mmatkava4@gmail.com</a>
+            </div>
+            <div style="font-size:1.08rem; margin-bottom:8px;">
+                <i class="fa-solid fa-location-dot" style="color:#2d3e50; margin-right:6px;"></i>
+                ფოთი ფარნავაზ მეფის ქუჩა,21
+            </div>
+            <div style="font-size:1.08rem; margin-bottom:8px;">
+                <i class="fa-solid fa-clock" style="color:#2d3e50; margin-right:6px;"></i>
+                სამუშაო საათები: 9:00 - 17:00 (ორშაბათი-შაბათი)
+            </div>
+        </div>
+        <div class="trust-section" style="margin-top:32px; background:#e0eafc; border-radius:10px; padding:24px 18px; box-shadow:0 2px 8px rgba(44,62,80,0.07); animation: fadeUp 1s 1.5s forwards; opacity:0;">
+            <h3 style="color:#43e97b !important; font-size:1.18rem; margin-bottom:10px;">რატომ ჩვენ?</h3>
+            <ul style="list-style:none; padding:0; margin:0; color:#fff !important; font-size:1.05rem;">
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b !important; margin-right:6px;"></i> სწრაფი და უსაფრთხო მომსახურება</li>
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b !important; margin-right:6px;"></i> გამოცდილი სპეციალისტები</li>
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b !important; margin-right:6px;"></i> საუკეთესო ფასები</li>
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b !important; margin-right:6px;"></i> გარანტია ყველა სერვისზე</li>
+            </ul>
+        </div>
+    </div>
+    <!-- WhatsApp Contact Button -->
+    <a href="https://wa.me/995599123456" target="_blank" title="WhatsApp" style="position:fixed;bottom:32px;right:32px;z-index:9999;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(255,106,0,0.18);font-size:2rem;transition:transform 0.2s;animation: popBtn 1.2s 2s forwards;opacity:0;"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollTopBtn" style="position:fixed;bottom:110px;right:38px;z-index:9998;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border:none;border-radius:50%;width:48px;height:48px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(255,106,0,0.18);font-size:1.5rem;cursor:pointer;transition:background 0.2s,transform 0.2s;animation: popBtn 1.2s 2.2s forwards;opacity:0;"><i class="fa-solid fa-arrow-up"></i></button>
+    <footer>
+        &copy; 2025 ტელეფონის განბლოკვა | ყველა უფლება დაცულია
+    </footer>
+    <script>
+    // Scroll-to-top button logic
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function() {
+        if(window.scrollY > 300) {
+            scrollBtn.style.display = 'flex';
+            scrollBtn.style.opacity = '1';
+        } else {
+            scrollBtn.style.display = 'none';
+            scrollBtn.style.opacity = '0';
+        }
+    });
+    scrollBtn.onclick = function() {
+        window.scrollTo({top:0,behavior:'smooth'});
+    };
+    </script>
+</body>
+</html>

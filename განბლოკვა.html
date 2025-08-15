@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ტელეფონის განბლოკვა</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #181818;
+            margin: 0;
+            color: #f2f2f2;
+        }
+        header {
+            background: #232526;
+            color: #fff;
+            padding: 32px 0 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+        header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 1px;
+            margin: 0;
+            text-shadow: 0 2px 8px #ff6a00;
+        }
+        nav {
+            background: #232526;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        nav a {
+            display: inline-block;
+            padding: 15px 30px;
+            color: #43e97b;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+            background: #181818;
+        }
+        nav a.active, nav a:hover {
+            background: #43e97b;
+            color: #181818;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #232526;
+            padding: 40px 30px 30px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            text-align: center;
+        }
+        h2 {
+            color: #43e97b;
+            font-size: 1.7rem;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 8px #181818;
+        }
+        .unlock-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin-bottom: 30px;
+        }
+        .unlock-item {
+            background: linear-gradient(120deg,#43e97b 0%,#38f9d7 100%);
+            border-radius: 12px;
+            padding: 24px 12px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(67,233,123,0.10);
+            transition: box-shadow 0.2s, transform 0.3s;
+            color: #181818;
+        }
+        .unlock-item:hover {
+            box-shadow: 0 8px 24px rgba(67,233,123,0.18);
+            transform: scale(1.07) rotate(-2deg);
+            background: linear-gradient(120deg,#38f9d7 0%,#43e97b 100%);
+        }
+        .unlock-item i {
+            font-size: 2.5rem;
+            color: #181818;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px #43e97b;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .unlock-item:hover i {
+            color: #43e97b;
+            transform: scale(1.2) rotate(8deg);
+        }
+        .unlock-item span {
+            display: block;
+            font-size: 1.1rem;
+            color: #181818;
+            text-shadow: 0 2px 8px #43e97b;
+        }
+        .info {
+            font-size: 1.15rem;
+            color: #43e97b;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 8px #181818;
+        }
+        .main-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 28px;
+            background: #43e97b;
+            color: #181818;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 12px rgba(67,233,123,0.18);
+        }
+        .main-btn:hover {
+            background: #38f9d7;
+            color: #181818;
+            transform: scale(1.06);
+            box-shadow: 0 8px 24px rgba(67,233,123,0.18);
+        }
+        .contact-box {
+            background: #181818;
+            border-radius: 12px;
+            padding: 18px 12px;
+            margin-top: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+            text-align: center;
+            color: #43e97b;
+        }
+        .contact-box i {
+            color: #43e97b;
+            font-size: 1.3rem;
+            margin-right: 8px;
+            text-shadow: 0 2px 8px #181818;
+        }
+        .contact-box a {
+            color: #43e97b !important;
+            font-weight: bold;
+        }
+        footer {
+            background: #181818;
+            color: #43e97b;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 40px;
+            border-radius: 0 0 16px 16px;
+            font-size: 1rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+        /* WhatsApp & Scroll-to-top buttons */
+        @keyframes popBtn {
+            0% { opacity:0; transform:scale(0.7); }
+            80% { opacity:1; transform:scale(1.1); }
+            100% { opacity:1; transform:scale(1); }
+        }
+        a[title="WhatsApp"] {
+            background: #232526 !important;
+            color: #43e97b !important;
+        }
+        a[title="WhatsApp"]:hover {
+            transform: scale(1.12);
+            background: #181818 !important;
+            color: #38f9d7 !important;
+        }
+        #scrollTopBtn {
+            background: #232526 !important;
+            color: #43e97b !important;
+        }
+        #scrollTopBtn:hover {
+            background: #181818 !important;
+            color: #38f9d7 !important;
+            transform: scale(1.12);
+        }
+    </style>
+    <style>
+    @keyframes popBtn {
+        0% { opacity:0; transform:scale(0.7); }
+        80% { opacity:1; transform:scale(1.1); }
+        100% { opacity:1; transform:scale(1); }
+    }
+    a[title="WhatsApp"]:hover {
+        transform: scale(1.12);
+        background: linear-gradient(120deg,#21d4fd,#b721ff,#ff6a00,#ffd800);
+        color: #ffd800;
+    }
+    #scrollTopBtn:hover {
+        background: linear-gradient(120deg,#21d4fd,#b721ff,#ff6a00,#ffd800);
+        color: #ffd800;
+        transform: scale(1.12);
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ტელეფონის განბლოკვა</h1>
+    </header>
+    <nav>
+        <a href="მთავარი.html">მთავარი</a>
+        <a href="განბლოკვა.html" class="active">განბლოკვა</a>
+        <a href="აქსესუარები.html">აქსესუარები</a>
+        <a href="ჩვენს შესახებ.html">ჩვენს შესახებ</a>
+    </nav>
+    <div class="container">
+        <h2>განბლოკვის სერვისები</h2>
+        <div class="info">ჩვენ გთავაზობთ ყველა ტიპის ტელეფონის განბლოკვას სწრაფად და უსაფრთხოდ.</div>
+        <div class="unlock-list">
+            <div class="unlock-item" id="iphoneUnlock">
+                <i class="fa-brands fa-apple"></i>
+                <span>iPhone განბლოკვა</span>
+            </div>
+            <div class="unlock-item" id="samsungUnlock">
+                <i class="fa-brands fa-android"></i>
+                <span>Samsung განბლოკვა</span>
+            </div>
+            <div class="unlock-item" id="huaweiUnlock">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <span>Huawei და სხვა ბრენდები</span>
+            </div>
+        </div>
+        <a href="მთავარი.html" class="main-btn"><i class="fa-solid fa-house"></i> მთავარი გვერდი</a>
+        <a href="accessories.html" class="main-btn" style="margin-left:16px;"><i class="fa-solid fa-gift"></i> აქსესუარების ნახვა</a>
+        <div class="contact-box">
+            <i class="fa-solid fa-phone"></i> <b>დაგვიკავშირდით:</b> <a href="tel:+995599123456">+995 599 12 34 56</a><br>
+            <i class="fa-solid fa-envelope"></i> <b>ელ.ფოსტა:</b> <a href="mailto:info@unlock.ge">info@unlock.ge</a>
+        </div>
+        <div class="trust-section" style="margin-top:32px; background:#232526; border-radius:12px; padding:24px 18px; box-shadow:0 2px 8px rgba(67,233,123,0.07); animation: fadeUp 1s 0.5s forwards; opacity:0;">
+            <h3 style="color:#43e97b; font-size:1.18rem; margin-bottom:10px; text-shadow:0 2px 8px #181818;">რატომ ჩვენ?</h3>
+            <ul style="list-style:none; padding:0; margin:0; color:#43e97b; font-size:1.05rem;">
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b; margin-right:6px;"></i> სწრაფი და უსაფრთხო მომსახურება</li>
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b; margin-right:6px;"></i> გამოცდილი სპეციალისტები</li>
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b; margin-right:6px;"></i> საუკეთესო ფასები</li>
+                <li style="margin-bottom:8px;"><i class="fa-solid fa-check" style="color:#43e97b; margin-right:6px;"></i> გარანტია ყველა სერვისზე</li>
+            </ul>
+        </div>
+    </style>
+    <!-- Modal for iPhone unlock options -->
+    <div id="unlockModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(24,24,24,0.85);z-index:99999;align-items:center;justify-content:center;">
+        <div id="modalContent" style="background:#232526;padding:32px 24px;border-radius:16px;box-shadow:0 4px 24px rgba(67,233,123,0.18);max-width:340px;width:90%;text-align:center;position:relative;">
+            <button id="closeModal" style="position:absolute;top:12px;right:16px;background:none;border:none;color:#43e97b;font-size:1.5rem;cursor:pointer;">&times;</button>
+            <h3 id="modalTitle" style="color:#43e97b;margin-bottom:18px;">აირჩიეთ განბლოკვის ტიპი</h3>
+            <div id="modalOptions">
+                <button class="modal-btn" data-type="SIM" style="margin-bottom:12px;width:100%;padding:12px 0;background:#43e97b;color:#181818;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;">SIM კოდის განბლოკვა</button>
+                <button class="modal-btn" data-type="SECOND" id="secondOption" style="margin-bottom:12px;width:100%;padding:12px 0;background:#43e97b;color:#181818;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;">Apple ID განბლოკვა</button>
+                <button class="modal-btn" data-type="OTHER" style="width:100%;padding:12px 0;background:#43e97b;color:#181818;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;">სხვა</button>
+            </div>
+            <form id="unlockForm" style="display:none;flex-direction:column;align-items:center;gap:14px;margin-top:10px;">
+                <input type="text" id="imei" name="imei" placeholder="IMEI კოდი" style="width:100%;padding:10px;border-radius:8px;border:none;background:#181818;color:#43e97b;font-size:1rem;">
+                <input type="text" id="model" name="model" placeholder="ტელეფონის მოდელი" style="width:100%;padding:10px;border-radius:8px;border:none;background:#181818;color:#43e97b;font-size:1rem;">
+                <input type="text" id="name" name="name" placeholder="თქვენი სახელი" style="width:100%;padding:10px;border-radius:8px;border:none;background:#181818;color:#43e97b;font-size:1rem;">
+                <button type="submit" style="width:100%;padding:12px 0;background:#43e97b;color:#181818;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;">გაგზავნა</button>
+            </form>
+        </div>
+    </div>
+    <!-- WhatsApp Contact Button -->
+    <a href="https://wa.me/995599123456" target="_blank" title="WhatsApp" style="position:fixed;bottom:32px;right:32px;z-index:9999;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(255,106,0,0.18);font-size:2rem;transition:transform 0.2s;animation: popBtn 1.2s 2s forwards;opacity:0;"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollTopBtn" style="position:fixed;bottom:110px;right:38px;z-index:9998;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border:none;border-radius:50%;width:48px;height:48px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(255,106,0,0.18);font-size:1.5rem;cursor:pointer;transition:background 0.2s,transform 0.2s;animation: popBtn 1.2s 2.2s forwards;opacity:0;"><i class="fa-solid fa-arrow-up"></i></button>
+    <footer>
+        &copy; 2025 ტელეფონის განბლოკვა | ყველა უფლება დაცულია
+    </footer>
+    <script>
+    // Scroll-to-top button logic
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function() {
+        if(window.scrollY > 300) {
+            scrollBtn.style.display = 'flex';
+            scrollBtn.style.opacity = '1';
+        } else {
+            scrollBtn.style.display = 'none';
+            scrollBtn.style.opacity = '0';
+        }
+    });
+    scrollBtn.onclick = function() {
+        window.scrollTo({top:0,behavior:'smooth'});
+    };
+
+    // Modal logic for iPhone unlock
+    const iphoneUnlock = document.getElementById('iphoneUnlock');
+    const samsungUnlock = document.getElementById('samsungUnlock');
+    const huaweiUnlock = document.getElementById('huaweiUnlock');
+    const unlockModal = document.getElementById('unlockModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalOptions = document.getElementById('modalOptions');
+    const unlockForm = document.getElementById('unlockForm');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function openModal(title) {
+        unlockModal.style.display = 'flex';
+        modalOptions.style.display = 'block';
+        unlockForm.style.display = 'none';
+        modalTitle.textContent = title;
+        // Default: iPhone options
+        document.getElementById('secondOption').textContent = 'Apple ID განბლოკვა';
+        document.getElementById('secondOption').dataset.type = 'APPLEID';
+        document.querySelector('.modal-btn[data-type="OTHER"]').textContent = 'სხვა';
+        document.querySelector('.modal-btn[data-type="OTHER"]').dataset.type = 'OTHER';
+    }
+    iphoneUnlock.onclick = function() {
+        openModal('აირჩიეთ განბლოკვის ტიპი');
+    };
+    samsungUnlock.onclick = function() {
+        openModal('აირჩიეთ განბლოკვის ტიპი');
+        // Change options for Samsung
+        document.getElementById('secondOption').textContent = 'Google FRP განბლოკვა';
+        document.getElementById('secondOption').dataset.type = 'GOOGLEFRP';
+        document.querySelector('.modal-btn[data-type="OTHER"]').textContent = 'Samsung Account განბლოკვა';
+        document.querySelector('.modal-btn[data-type="OTHER"]').dataset.type = 'SAMSUNGACC';
+    };
+    huaweiUnlock.onclick = function() {
+        openModal('აირჩიეთ განბლოკვის ტიპი');
+        // Change options for Huawei
+        document.getElementById('secondOption').textContent = 'Google FRP განბლოკვა';
+        document.getElementById('secondOption').dataset.type = 'GOOGLEFRP';
+        document.querySelector('.modal-btn[data-type="OTHER"]').textContent = 'Huawei Account განბლოკვა';
+        document.querySelector('.modal-btn[data-type="OTHER"]').dataset.type = 'HUAWEIACC';
+    };
+    closeModal.onclick = function() {
+        unlockModal.style.display = 'none';
+    };
+    window.onclick = function(e) {
+        if(e.target === unlockModal) unlockModal.style.display = 'none';
+    };
+
+    // Show form only when modal option is clicked (event delegation)
+    modalOptions.onclick = function(e) {
+        if(e.target.classList.contains('modal-btn')) {
+            modalOptions.style.display = 'none';
+            unlockForm.style.display = 'flex';
+            if(e.target.dataset.type === 'SIM') modalTitle.textContent = 'SIM კოდის განბლოკვა';
+            else if(e.target.dataset.type === 'APPLEID') modalTitle.textContent = 'Apple ID განბლოკვა';
+            else if(e.target.dataset.type === 'GOOGLEFRP') modalTitle.textContent = 'Google FRP განბლოკვა';
+            else if(e.target.dataset.type === 'SAMSUNGACC') modalTitle.textContent = 'Samsung Account განბლოკვა';
+            else if(e.target.dataset.type === 'HUAWEIACC') modalTitle.textContent = 'Huawei Account განბლოკვა';
+            else modalTitle.textContent = 'სხვა';
+        }
+    };
+    </script>
+</body>
+</html>

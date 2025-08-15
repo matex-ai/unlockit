@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <style>
+    @keyframes popBtn {
+        0% { opacity:0; transform:scale(0.7); }
+        80% { opacity:1; transform:scale(1.1); }
+        100% { opacity:1; transform:scale(1); }
+    }
+    a[title="WhatsApp"]:hover {
+        transform: scale(1.12);
+        background: linear-gradient(120deg,#21d4fd,#b721ff,#ff6a00,#ffd800);
+        color: #ffd800;
+    }
+    #scrollTopBtn:hover {
+        background: linear-gradient(120deg,#21d4fd,#b721ff,#ff6a00,#ffd800);
+        color: #ffd800;
+        transform: scale(1.12);
+    }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ჩვენს შესახებ | Unlock.ge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #181818 0%, #232526 100%);
+            margin: 0;
+            color: #f2f2f2;
+        }
+        header {
+            background: linear-gradient(90deg, #232526, #181818);
+            color: #fff;
+            padding: 32px 0 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+        header h1 {
+            font-size: 2.1rem;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        nav {
+            background: #232526;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+            display: flex;
+            justify-content: center;
+            gap: 38px;
+        }
+        nav a {
+            display: inline-block;
+            padding: 15px 30px;
+            color: #f2f2f2;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+            background: #181818;
+        }
+        nav a.active, nav a:hover {
+            background: #333;
+            color: #43e97b;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #232526;
+            padding: 40px 30px 30px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+            text-align: center;
+        }
+        h2 {
+            color: #43e97b;
+            font-size: 1.7rem;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 8px #181818;
+        }
+        p {
+            font-size: 1.15rem;
+            color: #f2f2f2;
+            margin-bottom: 18px;
+        }
+        .about-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 32px 0 24px 0;
+        }
+        .about-icon {
+            background: #181818;
+            border-radius: 12px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            text-align: center;
+        }
+        .about-icon i {
+            font-size: 2.5rem;
+            color: #43e97b;
+            margin-bottom: 12px;
+        }
+        .about-icon span {
+            display: block;
+            font-size: 1.1rem;
+            color: #43e97b;
+            margin-top: 8px;
+        }
+        footer {
+            background: #181818;
+            color: #43e97b;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 40px;
+            border-radius: 0 0 12px 12px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Profile section top-left with label on the right -->
+    <div style="position:fixed;top:18px;left:18px;z-index:99999;display:flex;align-items:center;gap:14px;">
+        <div style="background:#232526;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.18);width:90px;height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <img src="fotoebi/უფროსი.jpg" alt="პროფილი" style="width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid #43e97b;" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'color:#43e97b;font-size:0.95rem;\'>ფოტო ვერ მოიძებნა</span>'">
+        </div>
+        <span style="color:#43e97b;font-size:1.08rem;font-weight:bold;text-shadow:0 2px 8px #232526;">დეველოპერი</span>
+    </div>
+    <header>
+        <h1>ჩვენს შესახებ</h1>
+    </header>
+    <nav>
+        <a href="მთავარი.html">მთავარი</a>
+        <a href="განბლოკვა.html">განბლოკვა</a>
+        <a href="აქსესუარები.html">აქსესუარები</a>
+        <a href="ჩვენს შესახებ.html" class="active">ჩვენს შესახებ</a>
+    </nav>
+    <div class="container">
+        <h2>Unlock.ge - თქვენს გვერდით!</h2>
+        <p>ჩვენ გთავაზობთ ტელეფონის განბლოკვის სერვისებს და აქსესუარების ფართო არჩევანს. ჩვენი გუნდი გამოცდილი სპეციალისტებისგან შედგება, რომლებიც უზრუნველყოფენ სწრაფ, უსაფრთხო და ხარისხიან მომსახურებას. ჩვენთვის მნიშვნელოვანია თქვენი კმაყოფილება და კომფორტი!</p>
+        <div class="about-icons">
+            <div class="about-icon">
+                <i class="fa-solid fa-lock-open"></i>
+                <span>განბლოკვის სერვისები</span>
+            </div>
+            <div class="about-icon">
+                <i class="fa-solid fa-gift"></i>
+                <span>აქსესუარების არჩევანი</span>
+            </div>
+            <div class="about-icon">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>უსაფრთხოება და გარანტია</span>
+            </div>
+        </div>
+        <p style="color:#43e97b;font-weight:bold;">დაგვიკავშირდით: <a href="tel:+995558193238" style="color:#43e97b;">+995 558 19 32 38</a> | <a href="mailto:mmatkava4@gmail.com" style="color:#43e97b;">info@unlock.ge</a></p>
+    </div>
+    <footer>
+    <!-- WhatsApp Contact Button -->
+    <a href="https://wa.me/995599123456" target="_blank" title="WhatsApp" style="position:fixed;bottom:32px;right:32px;z-index:9999;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(255,106,0,0.18);font-size:2rem;transition:transform 0.2s;animation: popBtn 1.2s 2s forwards;opacity:0;"><i class="fa-brands fa-whatsapp"></i></a>
+    <button id="scrollTopBtn" style="position:fixed;bottom:110px;right:38px;z-index:9998;background:linear-gradient(120deg,#ff6a00,#ffd800,#21d4fd,#b721ff);color:#fff;border:none;border-radius:50%;width:48px;height:48px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(255,106,0,0.18);font-size:1.5rem;cursor:pointer;transition:background 0.2s,transform 0.2s;animation: popBtn 1.2s 2.2s forwards;opacity:0;"><i class="fa-solid fa-arrow-up"></i></button>
+        &copy; 2025 Unlock.ge | ყველა უფლება დაცულია
+    </footer>
+    <script>
+    // Scroll-to-top button logic
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function() {
+        if(window.scrollY > 300) {
+            scrollBtn.style.display = 'flex';
+            scrollBtn.style.opacity = '1';
+        } else {
+            scrollBtn.style.display = 'none';
+            scrollBtn.style.opacity = '0';
+        }
+    });
+    scrollBtn.onclick = function() {
+        window.scrollTo({top:0,behavior:'smooth'});
+    };
+    </script>
+</body>
+</html>
